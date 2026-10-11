@@ -1,0 +1,130 @@
+{
+  "version": "1.0",
+  "appName": "AR Fairy Tale",
+  "appNameRu": "АР Сказка",
+  "totalCharacters": 5,
+  "characters": [
+    {
+      "id": "kolobok",
+      "nameRu": "Колобок",
+      "nameEn": "Kolobok",
+      "vuforiaTargetName": "kolobok_poster",
+      "storyRu": "Я — Колобок! Меня испекли дедушка и бабушка. Я укатился от дедушки, от бабушки, от зайца, от волка, от медведя. Но меня перехитрила лисичка!",
+      "storyShortRu": "Круглый пирожок, который сбежал от всех зверей.",
+      "greetingRu": "Привет, друзья! Я Колобок, я от всех ушёл!",
+      "sparkleColor": {
+        "r": 1.0,
+        "g": 0.85,
+        "b": 0.2,
+        "a": 1.0
+      },
+      "characterScale": 1.0,
+      "yOffset": 0.05,
+      "starsReward": 3,
+      "discoveryMessage": "Ты нашёл Колобка! Он весёлый и круглый!",
+      "animatorController": "KolobokAnimator",
+      "modelPrefab": "KolobokPrefab",
+      "tags": ["круглый", "хлеб", "побег", "лиса"],
+      "difficulty": "easy"
+    },
+    {
+      "id": "ryaba_hen",
+      "nameRu": "Курочка Ряба",
+      "nameEn": "Ryaba Hen",
+      "vuforiaTargetName": "ryaba_poster",
+      "storyRu": "Я — Курочка Ряба! Я снесла золотое яичко для дедушки и бабушки. Мышка хвостиком задела — яичко разбилось. Но я снесу им другое — простое!",
+      "storyShortRu": "Курочка, снёсшая золотое яичко.",
+      "greetingRu": "Ко-ко-ко! Привет! Я Курочка Ряба, у меня есть золотое яичко!",
+      "sparkleColor": {
+        "r": 1.0,
+        "g": 0.65,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "characterScale": 0.9,
+      "yOffset": 0.0,
+      "starsReward": 3,
+      "discoveryMessage": "Ты нашёл Курочку Рябу! У неё есть золотое яичко!",
+      "animatorController": "RyabaAnimator",
+      "modelPrefab": "RyabaPrefab",
+      "tags": ["курица", "яйцо", "золото", "мышка"],
+      "difficulty": "easy"
+    },
+    {
+      "id": "repka",
+      "nameRu": "Репка",
+      "nameEn": "The Turnip",
+      "vuforiaTargetName": "repka_poster",
+      "storyRu": "Я — огромная Репка! Посадил меня дедка. Тянут-потянут — вытащить не могут! Позвал дедка бабку, бабка — внучку, внучка — Жучку, Жучка — кошку, кошка — мышку. Вместе вытянули!",
+      "storyShortRu": "Гигантская репа, которую тянули всей семьёй.",
+      "greetingRu": "Привет! Я — Репка! Тяните меня дружнее!",
+      "sparkleColor": {
+        "r": 0.8,
+        "g": 0.4,
+        "b": 0.8,
+        "a": 1.0
+      },
+      "characterScale": 1.2,
+      "yOffset": -0.05,
+      "starsReward": 3,
+      "discoveryMessage": "Ты нашёл Репку! Все вместе — мы сила!",
+      "animatorController": "RepkaAnimator",
+      "modelPrefab": "RepkaPrefab",
+      "tags": ["овощ", "семья", "сила", "дружба", "дедка"],
+      "difficulty": "easy"
+    },
+    {
+      "id": "baba_yaga",
+      "nameRu": "Баба Яга",
+      "nameEn": "Baba Yaga",
+      "vuforiaTargetName": "babayaga_poster",
+      "storyRu": "Я — Баба Яга, костяная нога! Живу в избушке на курьих ножках в дремучем лесу. Летаю в ступе с метлой. Иногда помогаю добрым молодцам, иногда — нет...",
+      "storyShortRu": "Таинственная лесная волшебница.",
+      "greetingRu": "Фу-фу-фу! Русским духом пахнет! Ха-ха-ха! Привет, деточка!",
+      "sparkleColor": {
+        "r": 0.2,
+        "g": 0.8,
+        "b": 0.2,
+        "a": 1.0
+      },
+      "characterScale": 1.1,
+      "yOffset": 0.0,
+      "starsReward": 4,
+      "discoveryMessage": "Ты нашёл Бабу Ягу! Осторожно — она хитрая!",
+      "animatorController": "BabaYagaAnimator",
+      "modelPrefab": "BabaYagaPrefab",
+      "tags": ["ведьма", "лес", "ступа", "метла", "избушка"],
+      "difficulty": "medium"
+    },
+    {
+      "id": "zhar_ptica",
+      "nameRu": "Жар-птица",
+      "nameEn": "Firebird",
+      "vuforiaTargetName": "zharptitsa_poster",
+      "storyRu": "Я — Жар-птица, птица-огонь! Мои перья светятся как пламя и освещают всю ночь. Иван-царевич поймал меня, но я даровала ему перо на удачу. Я символ счастья и волшебства!",
+      "storyShortRu": "Волшебная огненная птица, символ счастья.",
+      "greetingRu": "Привет, юный герой! Я — Жар-птица! Прими моё волшебное перо!",
+      "sparkleColor": {
+        "r": 1.0,
+        "g": 0.3,
+        "b": 0.0,
+        "a": 1.0
+      },
+      "characterScale": 1.3,
+      "yOffset": 0.15,
+      "starsReward": 5,
+      "discoveryMessage": "Ты нашёл Жар-птицу! Это очень редкая находка!",
+      "animatorController": "ZharPticaAnimator",
+      "modelPrefab": "ZharPticaPrefab",
+      "tags": ["птица", "огонь", "волшебство", "перо", "Иван-царевич"],
+      "difficulty": "hard"
+    }
+  ],
+  "settings": {
+    "defaultScanHintText": "Наведи камеру на постер сказки!",
+    "completionMessage": "Поздравляем! Ты нашёл всех сказочных персонажей!",
+    "totalStarsMaximum": 18,
+    "autoStoryDelaySeconds": 5,
+    "lostTargetDelaySeconds": 1.5
+  }
+}
