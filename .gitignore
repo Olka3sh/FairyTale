@@ -1,49 +1,17 @@
-# Временные папки сборки и кэша Unity (создаются заново)
-/[Ll]ibrary/
+﻿/[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
 /[Bb]uild/
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
-/[Mm]emoryCaptures/
-
-# Автогенерируемые файлы конфигурации и решений IDE
-/[Aa]ssets/Plugins/Editor/JetBrains*
-.vs/
-.idea/
-.gradle/
-ExportedObj/
-.consulo/
+/.vs/
+/.idea/
 *.csproj
 *.unityproj
 *.sln
 *.suo
 *.tmp
 *.user
-*.userprefs
-*.pidb
-*.booproj
-*.svd
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
-
-# Крэш-дампы, логи и системный мусор
-sysinfo.txt
-*.stackdump
-Thumbs.db
-ehthumbs.db
-[Dd]esktop.ini
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-
-# Билды
 *.apk
 *.aab
-*.unitypackage
-*.app

@@ -5,9 +5,8 @@ using UnityEngine;
 namespace ARFairyTale
 {
     /// <summary>
-    /// Контроллер анимаций сказочного персонажа.
-    /// Управляет переходами между состояниями: Idle, Greeting, Talking, Dancing, Disappear.
-    /// Требует наличия компонента Animator на том же GameObject.
+    /// Упрощённый контроллер анимаций сказочного персонажа (под 2–3 клипа и триггер ChangeAnim).
+    /// Сохраняет совместимость с ARCharacterController и GameManager.
     /// </summary>
     [RequireComponent(typeof(Animator))]
     public class CharacterAnimator : MonoBehaviour
@@ -20,11 +19,15 @@ namespace ARFairyTale
         [Tooltip("ScriptableObject с конфигурацией персонажа")]
         [SerializeField] private CharacterData characterData;
 
+        [Header("Параметр Animator")]
+        [Tooltip("Имя триггера в Animator Controller для переключения анимаций")]
+        [SerializeField] private string changeAnimTrigger = "ChangeAnim";
+
         [Header("Настройки анимации")]
-        [Tooltip("Задержка перед началом анимации приветствия после появления (сек)")]
+        [Tooltip("Задержка перед началом действия после появления (сек)")]
         [SerializeField] private float greetingDelay = 0.3f;
 
-        [Tooltip("Задержка перед переходом в Idle после завершения приветствия (сек)")]
+        [Tooltip("Задержка перед возвратом в Idle (сек)")]
         [SerializeField] private float idleTransitionDelay = 0.5f;
 
         [Header("Масштаб появления")]
@@ -38,13 +41,8 @@ namespace ARFairyTale
         //  События
         // ─────────────────────────────────────────────────────────────
 
-        /// <summary>Вызывается при завершении анимации приветствия.</summary>
         public event Action OnGreetingComplete;
-
-        /// <summary>Вызывается при завершении анимации исчезновения.</summary>
         public event Action OnDisappearComplete;
-
-        /// <summary>Вызывается при смене анимации.</summary>
         public event Action<CharacterAnimationType> OnAnimationChanged;
 
         // ─────────────────────────────────────────────────────────────
@@ -64,7 +62,6 @@ namespace ARFairyTale
         {
             _animator = GetComponent<Animator>();
 
-            // Запоминаем целевой масштаб из настроек CharacterData или текущего transform
             if (characterData != null)
             {
                 _targetScale = Vector3.one * characterData.characterScale;
@@ -79,9 +76,6 @@ namespace ARFairyTale
         //  Публичные методы
         // ─────────────────────────────────────────────────────────────
 
-        /// <summary>
-        /// Устанавливает данные персонажа во время выполнения.
-        /// </summary>
         public void Initialize(CharacterData data)
         {
             characterData = data;
@@ -92,8 +86,8 @@ namespace ARFairyTale
         }
 
         /// <summary>
-        /// Запускает полную последовательность появления:
-        /// pop-in → Greeting → переход в Idle.
+        /// Запускает последовательность появления:
+        /// pop-in → триггер ChangeAnim → возврат в Idle.
         /// </summary>
         public void PlayAppearSequence()
         {
@@ -104,7 +98,7 @@ namespace ARFairyTale
         }
 
         /// <summary>
-        /// Запускает анимацию исчезновения и затем деактивирует объект.
+        /// Запускает уменьшение масштаба при потере маркера.
         /// </summary>
         public void PlayDisappearSequence()
         {
@@ -115,139 +109,82 @@ namespace ARFairyTale
         }
 
         /// <summary>
-        /// Проигрывает анимацию «Talking» (рассказывает историю).
+        /// Переключает анимацию на следующую по кругу (через триггер ChangeAnim).
         /// </summary>
+        public void TriggerNextAnimation()
+        {
+            TriggerChangeAnim(CharacterAnimationType.Talking);
+        }
+
         public void PlayTalking()
         {
-            SetAnimation(CharacterAnimationType.Talking);
+            TriggerChangeAnim(CharacterAnimationType.Talking);
         }
 
-        /// <summary>
-        /// Проигрывает анимацию «Dancing» (праздничный танец).
-        /// </summary>
         public void PlayDancing()
         {
-            SetAnimation(CharacterAnimationType.Dancing);
+            TriggerChangeAnim(CharacterAnimationType.Dancing);
         }
 
-        /// <summary>
-        /// Возвращает персонажа в анимацию ожидания (Idle).
-        /// </summary>
         public void PlayIdle()
         {
-            SetAnimation(CharacterAnimationType.Idle);
+            _currentAnimation = CharacterAnimationType.Idle;
+            OnAnimationChanged?.Invoke(CharacterAnimationType.Idle);
         }
 
-        /// <summary>
-        /// Воспроизводит анимацию заданного типа.
-        /// </summary>
         public void PlayAnimation(CharacterAnimationType type)
         {
-            SetAnimation(type);
+            if (type == CharacterAnimationType.Idle)
+            {
+                PlayIdle();
+            }
+            else
+            {
+                TriggerChangeAnim(type);
+            }
         }
 
-        /// <summary>
-        /// Текущий тип анимации.
-        /// </summary>
         public CharacterAnimationType CurrentAnimation => _currentAnimation;
 
         // ─────────────────────────────────────────────────────────────
         //  Приватные методы
         // ─────────────────────────────────────────────────────────────
 
-        /// <summary>
-        /// Устанавливает параметр аниматора для воспроизведения нужной анимации.
-        /// </summary>
-        private void SetAnimation(CharacterAnimationType type)
+        private void TriggerChangeAnim(CharacterAnimationType targetType)
         {
             if (_animator == null) return;
 
-            // Ищем конфигурацию анимации в CharacterData
-            if (characterData != null)
+            if (HasTrigger(changeAnimTrigger))
             {
-                AnimationClipData animData = characterData.GetAnimation(type);
-
-                if (animData != null && !string.IsNullOrEmpty(animData.animatorParameterName))
-                {
-                    if (animData.isTrigger)
-                    {
-                        _animator.SetTrigger(animData.animatorParameterName);
-                    }
-                    else
-                    {
-                        // Сбрасываем все bool-параметры перед установкой нового
-                        ResetAllBoolParameters();
-                        _animator.SetBool(animData.animatorParameterName, true);
-                    }
-                }
-                else
-                {
-                    // Если анимация не задана — используем имя типа как параметр
-                    TrySetParameterByName(type.ToString());
-                }
+                _animator.SetTrigger(changeAnimTrigger);
             }
             else
             {
-                // Нет CharacterData — попробуем использовать имя типа напрямую
-                TrySetParameterByName(type.ToString());
+                Debug.LogWarning($"[CharacterAnimator] Триггер '{changeAnimTrigger}' не найден в Animator Controller.");
             }
 
-            _currentAnimation = type;
-            OnAnimationChanged?.Invoke(type);
-
-            Debug.Log($"[CharacterAnimator] Смена анимации: {type}");
+            _currentAnimation = targetType;
+            OnAnimationChanged?.Invoke(targetType);
         }
 
-        /// <summary>
-        /// Пытается установить триггер аниматора по имени.
-        /// Не выбрасывает исключение, если параметр не найден.
-        /// </summary>
-        private void TrySetParameterByName(string parameterName)
+        private bool HasTrigger(string triggerName)
         {
-            if (_animator == null) return;
-
-            // Проверяем наличие параметра
-            foreach (var param in _animator.parameters)
-            {
-                if (param.name == parameterName)
-                {
-                    if (param.type == AnimatorControllerParameterType.Trigger)
-                        _animator.SetTrigger(parameterName);
-                    else if (param.type == AnimatorControllerParameterType.Bool)
-                        _animator.SetBool(parameterName, true);
-                    return;
-                }
-            }
-
-            Debug.LogWarning($"[CharacterAnimator] Параметр аниматора '{parameterName}' не найден.");
-        }
-
-        /// <summary>
-        /// Сбрасывает все bool-параметры аниматора (для корректного переключения состояний).
-        /// </summary>
-        private void ResetAllBoolParameters()
-        {
-            if (_animator == null) return;
+            if (string.IsNullOrEmpty(triggerName) || _animator == null) return false;
 
             foreach (var param in _animator.parameters)
             {
-                if (param.type == AnimatorControllerParameterType.Bool)
+                if (param.name == triggerName && param.type == AnimatorControllerParameterType.Trigger)
                 {
-                    _animator.SetBool(param.name, false);
+                    return true;
                 }
             }
+            return false;
         }
 
         // ─────────────────────────────────────────────────────────────
         //  Корутины
         // ─────────────────────────────────────────────────────────────
 
-        /// <summary>
-        /// Последовательность появления персонажа:
-        /// 1. Pop-in масштабирование.
-        /// 2. Воспроизведение приветственной анимации.
-        /// 3. Переход в Idle.
-        /// </summary>
         private IEnumerator AppearSequenceCoroutine()
         {
             // Шаг 1: Pop-in анимация масштаба
@@ -261,11 +198,9 @@ namespace ARFairyTale
                     elapsed += Time.deltaTime;
                     float t = elapsed / scaleDuration;
 
-                    // Эффект «пружины» — слегка перескакивает за целевой масштаб
                     float scale = Mathf.Sin(t * Mathf.PI * 0.5f);
                     if (t > 0.7f)
                     {
-                        // Небольшое «перелетание» для живости
                         scale = 1f + Mathf.Sin((t - 0.7f) / 0.3f * Mathf.PI) * 0.1f;
                     }
 
@@ -276,39 +211,32 @@ namespace ARFairyTale
                 transform.localScale = _targetScale;
             }
 
-            // Шаг 2: Задержка перед приветствием
+            // Шаг 2: Пауза и запуск действия через триггер ChangeAnim
             yield return new WaitForSeconds(greetingDelay);
 
-            // Шаг 3: Приветственная анимация
             AnimationClipData greetingAnim = characterData?.GetAnimation(CharacterAnimationType.Greeting);
             float greetingDuration = greetingAnim?.duration ?? 2f;
 
-            SetAnimation(CharacterAnimationType.Greeting);
+            TriggerChangeAnim(CharacterAnimationType.Greeting);
             yield return new WaitForSeconds(greetingDuration);
 
             OnGreetingComplete?.Invoke();
 
-            // Шаг 4: Переход в Idle
+            // Шаг 3: Возврат в спокойное состояние (если цикл в Animator замкнут, стрелка сама вернёт в Idle)
             yield return new WaitForSeconds(idleTransitionDelay);
-            SetAnimation(CharacterAnimationType.Idle);
+            PlayIdle();
 
             _animationCoroutine = null;
         }
 
-        /// <summary>
-        /// Последовательность исчезновения:
-        /// 1. Воспроизведение анимации Disappear.
-        /// 2. Уменьшение масштаба до нуля.
-        /// 3. Деактивация GameObject.
-        /// </summary>
         private IEnumerator DisappearSequenceCoroutine()
         {
             AnimationClipData disappearAnim = characterData?.GetAnimation(CharacterAnimationType.Disappear);
             float disappearDuration = disappearAnim?.duration ?? 0.5f;
 
-            SetAnimation(CharacterAnimationType.Disappear);
+            _currentAnimation = CharacterAnimationType.Disappear;
+            OnAnimationChanged?.Invoke(CharacterAnimationType.Disappear);
 
-            // Параллельно уменьшаем масштаб
             float elapsed = 0f;
             Vector3 startScale = transform.localScale;
 

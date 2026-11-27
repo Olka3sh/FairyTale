@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: FaryTaleImageLibrary
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 5433220822445553734
+  m_GuidHigh: 17631711400837524127
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5705344220471555783
+      m_GuidHigh: 12257153634605898158
+    m_SerializedTextureGuid:
+      m_GuidLow: 9427265174670214945
+      m_GuidHigh: 9543467976313429545
+    m_Size: {x: 0.21, y: 0.16333333}
+    m_SpecifySize: 1
+    m_Name: alesha_poster
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5234715366822183343
+      m_GuidHigh: 9332677686567925379
+    m_SerializedTextureGuid:
+      m_GuidLow: 12386186671833243277
+      m_GuidHigh: 16134908467327075576
+    m_Size: {x: 0.21, y: 0.31530792}
+    m_SpecifySize: 1
+    m_Name: buratino_poster
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5192731624436339691
+      m_GuidHigh: 7134946044942406071
+    m_SerializedTextureGuid:
+      m_GuidLow: 15002832285158285972
+      m_GuidHigh: 8456069417424400330
+    m_Size: {x: 0.21, y: 0.21}
+    m_SpecifySize: 1
+    m_Name: mickey_poster
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4666251234634578552
+      m_GuidHigh: 3445783944688402345
+    m_SerializedTextureGuid:
+      m_GuidLow: 6752206517083862842
+      m_GuidHigh: 16678065005568830907
+    m_Size: {x: 0.21, y: 0.21}
+    m_SpecifySize: 1
+    m_Name: rapunzel_poster
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5365923310985379745
+      m_GuidHigh: 4017035797316588699
+    m_SerializedTextureGuid:
+      m_GuidLow: 17011226532651974720
+      m_GuidHigh: 15805649346972613338
+    m_Size: {x: 0.21, y: 0.2969531}
+    m_SpecifySize: 1
+    m_Name: volchok_poster
+    m_Texture: {fileID: 0}
